@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SCREENING EO — BIRTHDAY | Grace and Irene</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#16365d',
+              50: '#f0f5fa',
+              100: '#dce7f3',
+              200: '#bfd3e9',
+              600: '#1e497c',
+              700: '#16365d',
+              800: '#102846',
+              900: '#0b1b30',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom scrollbar for category tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Radio & Checkbox Accent */
+    .radio-card input:checked + div {
+      border-color: #16365d;
+      background-color: #f0f5fa;
+      color: #16365d;
+      box-shadow: 0 1px 2px rgba(22, 54, 93, 0.08);
+    }
+    .radio-card input:checked + div .radio-dot {
+      border-color: #16365d;
+      background-color: #16365d;
+    }
+    .radio-card input:checked + div .radio-dot::after {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: white;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #summaryModal {
+        position: static !important;
+        inset: auto !important;
+        background: transparent !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      #summaryModalContent {
+        box-shadow: none !important;
+        border: none !important;
+          <div class="flex items-center gap-2 text-xs text-slate-500 mt-0.5 flex-wrap">
+            <span id="saveStatus" class="inline-flex items-center gap-1 text-emerald-600 font-medium">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              <span>Tersimpan otomatis</span>
+            </span>
+            <span>•</span>
+            <span id="cloudStatusBadge" onclick="openCloudSettingsModal()" class="inline-flex items-center gap-1 text-slate-500 hover:text-navy font-medium cursor-pointer" title="Klik untuk mengatur koneksi Google Apps Script">
+              <i data-lucide="cloud-off" class="w-3.5 h-3.5"></i>
+              <span>Cloud belum terhubung</span>
+            </span>
+            <span>•</span>
+            <span id="completionText" class="font-medium text-slate-600">0% terisi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button type="button" onclick="openCloudSettingsModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-navy bg-navy-50 hover:bg-navy-100 border border-navy-200 transition cursor-pointer"
+          title="Pengaturan URL Web App Google Apps Script">
+          <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Koneksi Cloud</span>
+        </button>
+
+        <button type="button" onclick="triggerImportJSON()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition cursor-pointer"
+          title="Muat data dari file cadangan .json">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Import JSON</span>
+        </button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" onchange="handleImportJSON(event)" />
+
+        <button type="button" onclick="fillDemoData()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition cursor-pointer"
+          title="Isi contoh data untuk simulasi">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Contoh Data</span>
+        </button>
+
+        <button type="button" onclick="openResetModal()"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 border border-slate-200 transition cursor-pointer"
+          title="Kosongkan seluruh formulir">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+
+        <button type="button" onclick="syncToGoogleCloud()"
+          id="headerCloudSyncBtn"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-sm transition cursor-pointer">
+          <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+          <span>Kirim ke Cloud</span>
+        </button>
+
+        <button type="button" onclick="openSummaryModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-navy hover:bg-navy-600 shadow-sm transition cursor-pointer">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span>Ringkasan</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-slate-100 h-1">
+      <div id="progressBar" class="bg-navy h-1 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 no-print">
+
+    <!-- Event Info Header Card (Editable) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="bg-navy px-5 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="calendar-heart" class="w-5 h-5 text-blue-200"></i>
+          <h2 class="font-display font-bold text-sm sm:text-base tracking-wide uppercase">Informasi Utama Acara</h2>
+        </div>
+        <span class="text-xs text-blue-200">Klik kolom di bawah untuk mengedit detail acara</span>
+      </div>
+
+      <div class="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Nama Klien / Yang Berulang Tahun -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Nama Klien / Yang Berulang Tahun <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <input type="text" data-field="event_client_name" placeholder="Contoh: Kenzo / Kel. Bp. Hendra"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+          </div>
+        </div>
+
+        <!-- Lokasi / Venue -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Lokasi / Venue
+          </label>
+          <input type="text" data-field="event_venue" value="Ballroom She La Vie"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+        </div>
+
+        <!-- Tanggal Acara -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Tanggal Acara
+          </label>
+          <input type="text" data-field="event_date" value="10 Jan 2027"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+        </div>
+
+        <!-- Jam Acara -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Jam Acara
+          </label>
+          <input type="text" data-field="event_time" value="11.00"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+        </div>
+
+        <!-- Coordinator -->
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">
+            Coordinator / PIC EO
+          </label>
+          <input type="text" data-field="event_coordinator" value="She La Vie COORDINATOR"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50/50 focus:bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs & View Mode Toggle -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Navigasi Bagian Screening</span>
+        <button type="button" id="toggleAllBtn" onclick="toggleViewMode()"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-50 text-navy hover:bg-navy-100 border border-navy-200 transition cursor-pointer">
+          <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+          <span id="toggleAllLabel">Tampilkan Semua Bagian</span>
+        </button>
+      </div>
+
+      <!-- Category Tabs -->
+      <nav id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Kategori Form">
+        <button type="button" onclick="selectTab(1)" data-tab="1"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-navy text-white border-navy shadow-xs">
+          <i data-lucide="gift" class="w-4 h-4"></i>
+          <span>1. Tamu & Souvenir</span>
+        </button>
+
+        <button type="button" onclick="selectTab(2)" data-tab="2"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>2. Vendor</span>
+        </button>
+
+        <button type="button" onclick="selectTab(3)" data-tab="3"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+          <i data-lucide="building-2" class="w-4 h-4"></i>
+          <span>3. Venue</span>
+        </button>
+
+        <button type="button" onclick="selectTab(4)" data-tab="4"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          <span>4. Request EO</span>
+        </button>
+
+        <button type="button" onclick="selectTab(5)" data-tab="5"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>5. Catering</span>
+        </button>
+
+        <button type="button" onclick="selectTab(6)" data-tab="6"
+          class="tab-btn shrink-0 inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>6. MC & Dokumentasi</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- FORM SECTIONS -->
+    <form id="screeningForm" class="space-y-6" onsubmit="event.preventDefault(); openSummaryModal();">
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 1: TAMU, HADIAH GAMES & SOUVENIR -->
+      <!-- =================================================================== -->
+      <section data-section="1" class="form-section space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">1</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Tamu, Hadiah Games & Souvenir</h3>
+            <p class="text-xs text-slate-500">Pendataan jumlah undangan, logistik hadiah games, dan distribusi souvenir</p>
+          </div>
+        </div>
+
+        <!-- Subcard: Jumlah Tamu Undangan -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="users" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">A. Jumlah Tamu Undangan</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Jumlah Tamu Dewasa (Pax)</label>
+              <input type="number" min="0" data-field="tamu_dewasa" placeholder="0"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1.5">Jumlah Tamu Anak (Pax)</label>
+              <input type="number" min="0" data-field="tamu_anak" placeholder="0"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">Catatan Tambahan Tamu Undangan</label>
+            <textarea rows="2" data-field="tamu_catatan" placeholder="Contoh: Estimasi tamu VIP / keluarga inti 20 pax, konfirmasi H-3..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+        </div>
+
+        <!-- Subcard: Hadiah Games -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="trophy" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">B. Hadiah Games</h4>
+          </div>
+
+          <!-- Hadiah dari Grace and Irene -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">1. Hadiah dari Grace and Irene?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_gi" value="Ya" data-field="hadiah_gi" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_gi" value="Tidak" data-field="hadiah_gi" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="hadiah_gi_detail" placeholder="Detail hadiah dari Grace and Irene (jenis / QTY jika ada)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- Hadiah dari Klien -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">2. Hadiah dari Klien?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_klien" value="Ya" data-field="hadiah_klien" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_klien" value="Tidak" data-field="hadiah_klien" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <textarea rows="2" data-field="hadiah_klien_detail" placeholder="Sebutkan detail jenis hadiah & QTY nya..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <!-- Request pembagian -->
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">3. Ada request pembagiannya?</label>
+            <textarea rows="2" data-field="hadiah_request_pembagian" placeholder="Contoh: Hadiah utama untuk pemenang games dewasa, hadiah kecil untuk anak-anak..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <!-- Sisa Hadiah -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">4. Hadiah yang disiapkan harus habis dibagikan / jika masih ada sisa klien mau bawa pulang?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_sisa" value="Harus habis dibagikan" data-field="hadiah_sisa" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Harus habis dibagikan</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="hadiah_sisa" value="Sisa dibawa pulang klien" data-field="hadiah_sisa" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Sisa dibawa pulang klien</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="hadiah_sisa_catatan" placeholder="Catatan tambahan mengenai sisa hadiah..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+        </div>
+
+        <!-- Subcard: Souvenir -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="gift" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">C. Souvenir</h4>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">1. Ada berapa jenis?</label>
+              <input type="number" min="0" data-field="souvenir_jumlah_jenis" placeholder="Contoh: 2"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">2. Jenis & QTY nya?</label>
+              <textarea rows="2" data-field="souvenir_jenis_qty" placeholder="Contoh: Tumbler Custom 50 pcs (Dewasa), Hampers Snack 30 pcs (Anak)..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">3. Apakah ada nama penerima souvenir / dibagikan sesuai list nama?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="souvenir_list_nama" value="Ya, sesuai list nama" data-field="souvenir_list_nama" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya, sesuai list nama</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="souvenir_list_nama" value="Tidak, bebas" data-field="souvenir_list_nama" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak, bebas</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="souvenir_list_catatan" placeholder="Catatan list nama penerima (jika ada)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">4. Cara pembagiannya?</label>
+            <textarea rows="2" data-field="souvenir_cara_pembagian" placeholder="Misal: Di meja registrasi saat kedatangan, atau dibagikan saat tamu pulang (1 keluarga 1 souvenir)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">5. Souvenir di-drop di hari apa & jam berapa?</label>
+            <input type="text" data-field="souvenir_drop_waktu" placeholder="Contoh: Hari H pukul 08.30 WIB di area foyer / ruang EO"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">6. Setelah selesai acara, jika ada sisa souvenir mau diangkut menggunakan mobil pribadi / Lalamove?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="souvenir_angkut" value="Mobil Pribadi" data-field="souvenir_angkut" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Mobil Pribadi</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="souvenir_angkut" value="Lalamove" data-field="souvenir_angkut" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Lalamove</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="souvenir_angkut" value="Lainnya" data-field="souvenir_angkut" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Lainnya</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="souvenir_pic_penerima" placeholder="Nama & No. Telp PIC penerima sisa souvenir..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 2: VENDOR (F&B, NON-F&B, & GRACE AND IRENE) -->
+      <!-- =================================================================== -->
+      <section data-section="2" class="form-section hidden space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">2</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Vendor & Daftar Kru Bertugas</h3>
+            <p class="text-xs text-slate-500">Pendataan seluruh vendor eksternal maupun internal beserta kontak kru lapangan</p>
+          </div>
+        </div>
+
+        <!-- 2A: Vendor Makanan dari Klien (Vendor F&B) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="coffee" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">A. Vendor Makanan dari Klien (Vendor F&B)</h4>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">
+              1. Apakah klien membawa makanan / snack tambahan / peralatan / perlengkapan kebutuhan acara?
+            </label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="vendor_fnb_ada" value="Ya" data-field="vendor_fnb_ada" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="vendor_fnb_ada" value="Tidak" data-field="vendor_fnb_ada" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">
+              2. Jika ya, alat makan & alat sajinya di-provide oleh siapa?
+            </label>
+            <input type="text" data-field="vendor_fnb_alat_makan" placeholder="Contoh: Disediakan oleh masing-masing vendor / klien / venue..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- Dynamic List: Kru Vendor F&B -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label class="block text-sm font-medium text-slate-800">3. Daftar Kru Vendor F&B yang Hadir</label>
+                <p class="text-xs text-slate-500">Wajib diisi jika ada vendor F&B tambahan dari klien</p>
+              </div>
+              <button type="button" onclick="addCrewRow('fnb')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-600 transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Kru F&B</span>
+              </button>
+            </div>
+            <div id="crewList_fnb" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 2B: Vendor dari Klien (Vendor Non-F&B) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="sparkles" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">B. Vendor dari Klien (Vendor Non-F&B)</h4>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">
+              1. Apakah ada vendor dari luar yang terlibat selain Venue & Grace and Irene? (Dekorasi, Photobooth, Magician, dll.)
+            </label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="vendor_nonfnb_ada" value="Ya" data-field="vendor_nonfnb_ada" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="vendor_nonfnb_ada" value="Tidak" data-field="vendor_nonfnb_ada" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Dynamic List: Kru Vendor Non-F&B -->
+          <div class="space-y-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label class="block text-sm font-medium text-slate-800">2. Daftar Kru Vendor Non-F&B yang Hadir</label>
+                <p class="text-xs text-slate-500">Isi Nama Vendor/Kategori, Nama Kru, dan No. Telp Aktif</p>
+              </div>
+              <button type="button" onclick="addCrewRow('nonfnb')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-600 transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Kru Non-F&B</span>
+              </button>
+            </div>
+            <div id="crewList_nonfnb" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- 2C: Vendor dari Grace and Irene -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="shield-check" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">C. Vendor & Tim dari Grace and Irene</h4>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <label class="block text-sm font-medium text-slate-800">Sebutkan vendor dan kru yang bertugas hari H</label>
+                <p class="text-xs text-slate-500">Divisi / Vendor, Nama Kru, dan No. Telp / Keterangan tugas</p>
+              </div>
+              <button type="button" onclick="addCrewRow('gi')"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy text-white hover:bg-navy-600 transition cursor-pointer">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>Tambah Tim / Vendor G&I</span>
+              </button>
+            </div>
+            <div id="crewList_gi" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 3: REQUEST KLIEN KE VENUE -->
+      <!-- =================================================================== -->
+      <section data-section="3" class="form-section hidden space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">3</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Request Klien ke Venue</h3>
+            <p class="text-xs text-slate-500">Kebutuhan layout, meja kursi, listrik, signage, dan ketentuan gedung/venue</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+
+          <!-- 1. Round Table -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">1. Mau ada round table & QTY nya?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_round_table" value="Ya" data-field="venue_round_table" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_round_table" value="Tidak" data-field="venue_round_table" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_round_table_detail" placeholder="QTY Round Table & catatan (misal: 8 Round Table @ 10 kursi)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 2. Tag nama di setiap round table + AUTO ALERT -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">2. Mau ada tag nama di setiap round table?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_tag_round_table" value="Ya" data-field="venue_tag_round_table" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_tag_round_table" value="Tidak" data-field="venue_tag_round_table" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <!-- Auto Reminder Alert -->
+            <div id="alert_tag_round_table" class="hidden flex items-start gap-2.5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm">
+              <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-semibold">Catatan Penting:</span> Untuk keluarga inti, keluarga inti wajib diinfo untuk mencari PIC saat kedatangan agar diarahkan.
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Tag nama di setiap kursi -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">3. Mau ada tag nama di setiap kursi?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_tag_kursi" value="Ya" data-field="venue_tag_kursi" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_tag_kursi" value="Tidak" data-field="venue_tag_kursi" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_tag_kursi_catatan" placeholder="Catatan tag nama kursi (jika ada)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 4. Venue provide sign round table -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">4. Apakah dari venue provide sign round table?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_sign_round_table" value="Ya" data-field="venue_sign_round_table" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_sign_round_table" value="Tidak" data-field="venue_sign_round_table" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_sign_round_table_catatan" placeholder="Catatan sign round table..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 5. Panggung & Ukuran -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">5. Apakah pakai panggung, dan ukurannya?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_panggung" value="Ya" data-field="venue_panggung" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_panggung" value="Tidak" data-field="venue_panggung" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_panggung_ukuran" placeholder="Ukuran panggung (contoh: 4m x 2m tinggi 40cm)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 6. Meja IBM & Kursi -->
+          <div class="pt-3 border-t border-slate-100 space-y-2">
+            <label class="block text-sm font-medium text-slate-800">6. Berapa meja IBM & kursi yang perlu venue sediakan?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <span class="block text-xs text-slate-500 mb-1">Jumlah Meja IBM</span>
+                <input type="number" min="0" data-field="venue_meja_ibm" placeholder="0"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <div>
+                <span class="block text-xs text-slate-500 mb-1">Jumlah Kursi</span>
+                <input type="number" min="0" data-field="venue_jumlah_kursi" placeholder="0"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 7 & 8. Warna taplak, cover kursi & pita -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">7. Warna taplak dan cover kursi?</label>
+              <input type="text" data-field="venue_warna_taplak_kursi" placeholder="Contoh: Taplak putih, cover kursi putih"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">8. Cover kursi dikasih pita?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_pita_kursi" value="Ya" data-field="venue_pita_kursi" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_pita_kursi" value="Tidak" data-field="venue_pita_kursi" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="venue_warna_pita" placeholder="Warna pita (jika Ya)..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 9. Sign tulisan di lobby -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">9. Apakah ada sign tulisan di lobby / pintu masuk para tamu yang disediakan venue?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_sign_lobby" value="Ya" data-field="venue_sign_lobby" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_sign_lobby" value="Tidak" data-field="venue_sign_lobby" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_sign_lobby_teks" placeholder="Isi tulisan signage lobby (jika Ya)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 10 & 11. Proyektor & Confetti -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">10. Apakah mau disiapkan proyektor oleh venue?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_proyektor" value="Ya" data-field="venue_proyektor" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_proyektor" value="Tidak" data-field="venue_proyektor" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">11. Boleh menggunakan confetti?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_confetti" value="Ya" data-field="venue_confetti" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_confetti" value="Tidak" data-field="venue_confetti" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="venue_confetti_catatan" placeholder="Syarat / ketentuan confetti dari venue..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 12, 13, 14. Jam AC, Baby Chair, Watt -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">12. Jam berapa AC bisa dinyalakan?</label>
+              <input type="text" data-field="venue_jam_ac" placeholder="Contoh: 09.30 WIB"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-1.5">
+              <label class="block text-sm font-medium text-slate-800">13. Apakah perlu baby chair?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_baby_chair" value="Ya" data-field="venue_baby_chair" class="sr-only" />
+                  <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-medium transition">
+                    <span class="radio-dot w-3.5 h-3.5 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_baby_chair" value="Tidak" data-field="venue_baby_chair" class="sr-only" />
+                  <div class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-medium transition">
+                    <span class="radio-dot w-3.5 h-3.5 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="number" min="0" data-field="venue_baby_chair_qty" placeholder="Jumlah baby chair..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">14. Watt yang disediakan venue?</label>
+              <input type="text" data-field="venue_watt" placeholder="Contoh: 5.000 Watt"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 15. Ruangan untuk keluarga & EO -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">15. Ruangan untuk keluarga & EO?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_ruang_keluarga_eo" value="Ya" data-field="venue_ruang_keluarga_eo" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_ruang_keluarga_eo" value="Tidak" data-field="venue_ruang_keluarga_eo" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="venue_ruang_keluarga_eo_lokasi" placeholder="Nama / lokasi ruangan VIP & transit EO..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 16. Venue tetap dibuka untuk umum + AUTO WARNING -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">16. Apakah venue tetap dibuka untuk umum saat berlangsungnya acara?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_buka_umum" value="Ya" data-field="venue_buka_umum" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="venue_buka_umum" value="Tidak" data-field="venue_buka_umum" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <!-- Auto Warning Alert -->
+            <div id="alert_buka_umum" class="hidden flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs sm:text-sm">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0 mt-0.5"></i>
+              <div>
+                <span class="font-bold">Wajib:</span> Klien wajib menandatangani confirmation letter bahwa bersedia venue tetap buka area public selama acara berlangsung.
+              </div>
+            </div>
+          </div>
+
+          <!-- 17 & 18. Deposit & Voucher Parking -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">17. Ada deposit venue?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_deposit" value="Ya" data-field="venue_deposit" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_deposit" value="Tidak" data-field="venue_deposit" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="venue_deposit_detail" placeholder="Nominal / keterangan deposit..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">18. Ada voucher parking / free parking?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_parking" value="Ya" data-field="venue_parking" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="venue_parking" value="Tidak" data-field="venue_parking" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="venue_parking_detail" placeholder="Detail jumlah voucher / ketentuan parkir..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 19. Request lain-lain ke venue -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">19. Request lain-lain ke venue?</label>
+            <textarea rows="2" data-field="venue_request_lain" placeholder="Tuliskan catatan atau request khusus lainnya untuk tim venue..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 4: REQUEST KLIEN KE EO -->
+      <!-- =================================================================== -->
+      <section data-section="4" class="form-section hidden space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">4</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Request Klien ke EO</h3>
+            <p class="text-xs text-slate-500">Alur penerimaan tamu, seating anak, multimedia, properti, dan konsumsi kru</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+
+          <!-- 1. Tamu boleh mingle sebelum acara -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">1. Tamu boleh mingle sebelum acara?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="eo_mingle" value="Ya" data-field="eo_mingle" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="eo_mingle" value="Tidak" data-field="eo_mingle" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <input type="text" data-field="eo_mingle_catatan" placeholder="Catatan area tunggu / welcome drink sebelum acara mulai..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          </div>
+
+          <!-- 2, 3, 4 Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">2. Tamu harus diantar 1-1 ke meja?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_antar_meja" value="Ya" data-field="eo_antar_meja" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_antar_meja" value="Tidak" data-field="eo_antar_meja" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">3. Anak-anak wajib duduk di kursi anak?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_kursi_anak" value="Ya" data-field="eo_kursi_anak" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_kursi_anak" value="Tidak" data-field="eo_kursi_anak" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">4. Anak-anak wajib makan di meja makan anak?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_meja_makan_anak" value="Ya" data-field="eo_meja_makan_anak" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_meja_makan_anak" value="Tidak" data-field="eo_meja_makan_anak" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 & 6. Asisten & Video Looping -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">5. Mau ada asisten?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_asisten" value="Ya" data-field="eo_asisten" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_asisten" value="Tidak" data-field="eo_asisten" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="eo_asisten_detail" placeholder="Jumlah asisten & tugas spesifik..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">6. Mau ada video looping?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_video_looping" value="Ya" data-field="eo_video_looping" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_video_looping" value="Tidak" data-field="eo_video_looping" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="eo_video_looping_sumber" placeholder="Sumber file (GDrive / Flashdisk / Laptop klien)..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 7, 8, 9. Suap cake, Kotak Angpao, Konsumsi Kru -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">7. Mau ada suap-suapan cake?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_suap_cake" value="Ya" data-field="eo_suap_cake" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_suap_cake" value="Tidak" data-field="eo_suap_cake" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="eo_suap_cake_detail" placeholder="Detail piring/sendok cake..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">8. Mau ada kotak angpao?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_kotak_angpao" value="Ya" data-field="eo_kotak_angpao" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_kotak_angpao" value="Tidak" data-field="eo_kotak_angpao" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="eo_kotak_angpao_penyedia" placeholder="Disediakan oleh siapa?"
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">9. Apakah konsumsi kru disediakan?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_konsumsi_kru" value="Ya" data-field="eo_konsumsi_kru" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="eo_konsumsi_kru" value="Tidak" data-field="eo_konsumsi_kru" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="eo_konsumsi_kru_jumlah" placeholder="Jumlah box / porsi kru..."
+                class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 10. Request lain-lain ke EO -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">10. Request lain-lain ke EO?</label>
+            <textarea rows="2" data-field="eo_request_lain" placeholder="Catatan operasional khusus untuk tim Grace and Irene..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 5: REQUEST KLIEN KE CATERING -->
+      <!-- =================================================================== -->
+      <section data-section="5" class="form-section hidden space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">5</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Request Klien ke Catering</h3>
+            <p class="text-xs text-slate-500">Waktu open buffet, daftar menu, plating keluarga, dan penanganan sisa makanan</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+
+          <!-- 1. Open Makanan -->
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">1. Makanan boleh di-open / menunggu CUE (QUE) MC?</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_open_makanan" value="Langsung Open" data-field="cat_open_makanan" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Langsung Open</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_open_makanan" value="Menunggu CUE MC" data-field="cat_open_makanan" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Menunggu CUE MC</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. Jenis Menu & QTY -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">2. Jenis menu dan QTY yang dipesan klien?</label>
+            <textarea rows="3" data-field="cat_menu_qty" placeholder="Tuliskan detail buffet, gubukan / stall, dessert, minuman beserta jumlah porsinya..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <!-- 3 & 4. Jam ready & Makanan suster -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">3. Makanan ready dan pengecekan jam berapa?</label>
+              <input type="text" data-field="cat_jam_ready" placeholder="Contoh: Ready & test food pukul 10.15 WIB"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">4. Makanan untuk suster mau dibedakan?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="cat_makanan_suster" value="Ya" data-field="cat_makanan_suster" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="cat_makanan_suster" value="Tidak" data-field="cat_makanan_suster" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="cat_makanan_suster_detail" placeholder="Detail menu / jumlah pax suster..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 5. Plating / Pisahkan untuk Family (Conditional Fields) -->
+          <div class="space-y-3 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">5. Makanan mau di-plating / pisahkan untuk family?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_plating_family" value="Ya" data-field="cat_plating_family" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_plating_family" value="Tidak" data-field="cat_plating_family" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Conditional Panel -->
+            <div id="cond_plating_family" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-navy-50/70 border border-navy-100">
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Berapa pax?</label>
+                <input type="text" data-field="cat_plating_pax" placeholder="Contoh: 12 pax"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Buffet saja atau dengan stall?</label>
+                <input type="text" data-field="cat_plating_jenis" placeholder="Contoh: Buffet + semua stall"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Disajikan jam berapa?</label>
+                <input type="text" data-field="cat_plating_jam" placeholder="Contoh: Pukul 12.00 WIB"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Sisa Makanan Dibungkus (Conditional Fields) -->
+          <div class="space-y-3 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">6. Setelah selesai acara, jika makanan ada sisa mau dibungkus?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_sisa_bungkus" value="Ya" data-field="cat_sisa_bungkus" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="cat_sisa_bungkus" value="Tidak" data-field="cat_sisa_bungkus" onchange="updateConditionalAlerts()" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+
+            <!-- Conditional Panel -->
+            <div id="cond_sisa_bungkus" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-xl bg-navy-50/70 border border-navy-100">
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Wadah/plastik bungkus disediakan catering atau klien?</label>
+                <input type="text" data-field="cat_sisa_wadah" placeholder="Contoh: Disediakan klien / bawa box sendiri"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Serah terima makanan setelah acara dengan siapa?</label>
+                <input type="text" data-field="cat_sisa_pic" placeholder="Nama & No. Telp PIC penerima makanan"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Request lain-lain ke catering -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">7. Request lain-lain ke catering?</label>
+            <textarea rows="2" data-field="cat_request_lain" placeholder="Catatan alergi makanan, menu vegetarian, atau request khusus lainnya..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- BAGIAN 6: REQUEST KLIEN KE MC & PHOTO/VIDEOGRAPHER -->
+      <!-- =================================================================== -->
+      <section data-section="6" class="form-section hidden space-y-5">
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-9 h-9 rounded-xl bg-navy text-white flex items-center justify-center font-bold text-sm shadow-xs">6</div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-navy">Request Klien ke MC & Photo/Videographer</h3>
+            <p class="text-xs text-slate-500">Susunan seremoni, playlist lagu, manajemen durasi break, dan daftar sesi foto</p>
+          </div>
+        </div>
+
+        <!-- 6A: Request Klien ke MC -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="mic" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">A. Request Klien ke MC</h4>
+          </div>
+
+          <!-- 1 & 2. Suap cake & Entrance -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">1. Mau ada suap-suapan cake?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_suap_cake" value="Ya" data-field="mc_suap_cake" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_suap_cake" value="Tidak" data-field="mc_suap_cake" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">2. Mau ada entrance?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_entrance" value="Ya" data-field="mc_entrance" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_entrance" value="Tidak" data-field="mc_entrance" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="mc_entrance_konsep" placeholder="Konsep entrance (misal: jalan bersama orang tua dari pintu utama)..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 3 & 4. Speech & Doa -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">3. Mau ada speech dari klien?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_speech" value="Ya" data-field="mc_speech" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_speech" value="Tidak" data-field="mc_speech" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="mc_speech_oleh" placeholder="Speech disampaikan oleh siapa?"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">4. Mau ada doa?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_doa" value="Ya" data-field="mc_doa" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_doa" value="Tidak" data-field="mc_doa" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="mc_doa_oleh" placeholder="Doa dipimpin oleh siapa?"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 5 & 6. Panggilan Orang Tua & Request Games -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">5. Panggilan orang tua?</label>
+              <input type="text" data-field="mc_panggilan_ortu" placeholder="Misal: Papa Hendra & Mama Jessica / Daddy & Mommy"
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-sm font-medium text-slate-800">6. Ada request games?</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_games" value="Ya" data-field="mc_games" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Ya</span>
+                  </div>
+                </label>
+                <label class="radio-card cursor-pointer">
+                  <input type="radio" name="mc_games" value="Tidak" data-field="mc_games" class="sr-only" />
+                  <div class="flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium transition">
+                    <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                    <span>Tidak</span>
+                  </div>
+                </label>
+              </div>
+              <input type="text" data-field="mc_games_detail" placeholder="Detail konsep / jumlah games..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 7, 8, 9. Request Lagu -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-slate-100">
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">7. Ada request lagu acara?</label>
+              <input type="text" data-field="mc_lagu_acara" placeholder="Judul lagu / playlist..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">8. Ada request lagu entrance?</label>
+              <input type="text" data-field="mc_lagu_entrance" placeholder="Judul lagu entrance..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-800 mb-1.5">9. Ada request lagu videobooth?</label>
+              <input type="text" data-field="mc_lagu_videobooth" placeholder="Judul lagu videobooth..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+            </div>
+          </div>
+
+          <!-- 10. Request saat celebrasi -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">10. Request saat celebrasi?</label>
+            <textarea rows="2" data-field="mc_request_celebrasi" placeholder="Misal: Lagu Happy Birthday bahasa Inggris & Mandarin, tiup lilin bersama kakek nenek..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <!-- 11. Break Makan & Lanjutan Acara -->
+          <div class="space-y-2.5 pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800">
+              11. Setelah break makan, jika ada show / games lanjutan: apakah klien bersedia untuk mulai walaupun tamu belum berkumpul, atau request berkumpul dulu?
+            </label>
+            <div class="grid grid-cols-1 gap-3">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="mc_break_makan" value="Mulai walaupun tamu belum berkumpul (estimasi durasi 15 menit break makan)" data-field="mc_break_makan" class="sr-only" />
+                <div class="flex items-start gap-3 px-4 py-3 rounded-xl border border-slate-200 text-sm transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0 mt-0.5"></span>
+                  <div>
+                    <div class="font-semibold text-slate-800">Mulai walaupun tamu belum berkumpul</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Estimasi durasi break makan: <span class="font-semibold text-navy">15 menit</span></div>
+                  </div>
+                </div>
+              </label>
+
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="mc_break_makan" value="Request tamu berkumpul dulu (durasi break makan minimal 20-25 menit)" data-field="mc_break_makan" class="sr-only" />
+                <div class="flex items-start gap-3 px-4 py-3 rounded-xl border border-slate-200 text-sm transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0 mt-0.5"></span>
+                  <div>
+                    <div class="font-semibold text-slate-800">Request tamu berkumpul dulu</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Durasi break makan minimal: <span class="font-semibold text-navy">20–25 menit</span></div>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- 12. Request lain-lain ke MC -->
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">12. Request lain-lain ke MC?</label>
+            <textarea rows="2" data-field="mc_request_lain" placeholder="Catatan gaya pembawaan MC, pantangan kata, atau informasi khusus keluarga..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+        </div>
+
+        <!-- 6B: Request Klien ke Photo / Videographer -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
+          <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+            <i data-lucide="camera" class="w-4 h-4 text-navy"></i>
+            <h4 class="font-semibold text-sm text-navy uppercase tracking-wide">B. Request Klien ke Photo / Videographer</h4>
+          </div>
+
+          <div class="space-y-2.5">
+            <label class="block text-sm font-medium text-slate-800">1. Apakah ada list foto?</label>
+            <div class="grid grid-cols-2 gap-3 max-w-xs">
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="doc_list_foto" value="Ya" data-field="doc_list_foto" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Ya</span>
+                </div>
+              </label>
+              <label class="radio-card cursor-pointer">
+                <input type="radio" name="doc_list_foto" value="Tidak" data-field="doc_list_foto" class="sr-only" />
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium transition">
+                  <span class="radio-dot w-4 h-4 rounded-full border border-slate-300 flex items-center justify-center shrink-0"></span>
+                  <span>Tidak</span>
+                </div>
+              </label>
+            </div>
+            <textarea rows="3" data-field="doc_list_foto_detail" placeholder="Tuliskan detail urutan / daftar foto keluarga & grup tamu (jika ada)..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100">
+            <label class="block text-sm font-medium text-slate-800 mb-1.5">2. Request lain-lain ke Photo / Videographer?</label>
+            <textarea rows="2" data-field="doc_request_lain" placeholder="Misal: Same Day Edit (SDE), highlight reel vertikal untuk Instagram, foto dekorasi sebelum tamu datang..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Navigation & Submit Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div id="stepNavButtons" class="flex items-center gap-2">
+          <button type="button" id="prevSectionBtn" onclick="navigateStep(-1)"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Sebelumnya</span>
+          </button>
+
+          <button type="button" id="nextSectionBtn" onclick="navigateStep(1)"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-navy bg-navy-50 hover:bg-navy-100 border border-navy-200 transition cursor-pointer">
+            <span>Bagian Berikutnya</span>
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+          <button type="button" onclick="syncToGoogleCloud()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md transition cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
+            <span>Kirim ke Cloud (Sheets & Docs)</span>
+          </button>
+
+          <button type="submit"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold text-white bg-navy hover:bg-navy-600 shadow-md transition cursor-pointer">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Lihat Ringkasan</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: PENGATURAN KONEKSI GOOGLE APPS SCRIPT -->
+  <!-- ===================================================================== -->
+  <div id="cloudSettingsModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-navy px-5 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="cloud-cog" class="w-5 h-5 text-blue-200"></i>
+          <h3 class="font-display font-bold text-base">Integrasi Google Sheets & Google Drive</h3>
+        </div>
+        <button type="button" onclick="closeCloudSettingsModal()" class="p-1.5 rounded-lg text-blue-200 hover:text-white hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-slate-700 space-y-1.5">
+          <div class="font-bold text-navy flex items-center gap-1.5">
+            <i data-lucide="info" class="w-4 h-4 text-blue-600"></i>
+            <span>Cara Menghubungkan ke Google Drive & Sheets:</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-slate-600">
+            <li>Buka Google Sheets Anda &rarr; <strong>Ekstensi &gt; Apps Script</strong>.</li>
+            <li>Tempel kode <strong>Code.gs</strong> lalu klik <strong>Terapkan &gt; Deployment baru (Aplikasi Web)</strong>.</li>
+            <li>Set akses ke <strong>"Siapa saja" (Anyone)</strong>, lalu salin URL Web App-nya ke bawah ini.</li>
+          </ol>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+            URL Web App Google Apps Script <span class="text-rose-500">*</span>
+          </label>
+          <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy" />
+          <p class="text-[11px] text-slate-500 mt-1">URL ini akan tersimpan otomatis di browser perangkat Anda.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button type="button" onclick="clearGasUrl()"
+            class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+            Putuskan Koneksi
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeCloudSettingsModal()"
+              class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+              Batal
+            </button>
+            <button type="button" onclick="saveGasUrl()"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-navy hover:bg-navy-600 transition cursor-pointer">
+              <i data-lucide="save" class="w-3.5 h-3.5"></i>
+              <span>Simpan URL</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: STATUS SINKRONISASI & HASIL CLOUD (SHEETS & DOCS) -->
+  <!-- ===================================================================== -->
+  <div id="cloudResultModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div id="cloudResultBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: RINGKASAN & KONFIRMASI SCREENING -->
+  <!-- ===================================================================== -->
+  <div id="summaryModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div id="summaryModalContent" class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden my-2 sm:my-6">
+      <!-- Modal Top Action Bar -->
+      <div class="bg-navy text-white px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="file-check-2" class="w-5 h-5 text-blue-200"></i>
+          <div>
+            <h2 class="font-display font-bold text-base">Ringkasan Dokumen Screening EO</h2>
+            <p class="text-xs text-blue-200">Siap dibagikan ke grup koordinasi atau dicetak sebagai PDF</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="syncToGoogleCloud()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-xs transition cursor-pointer">
+            <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
+            <span>Kirim ke Cloud</span>
+          </button>
+
+          <button type="button" onclick="copyWhatsAppFormat()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-500 text-white shadow-xs transition cursor-pointer">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Salin WhatsApp</span>
+          </button>
+
+          <button type="button" onclick="exportJSON()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/20 transition cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Export JSON</span>
+          </button>
+
+          <button type="button" onclick="window.print()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-navy hover:bg-blue-50 shadow-xs transition cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Cetak / PDF</span>
+          </button>
+
+          <button type="button" onclick="closeSummaryModal()"
+            class="p-2 rounded-xl text-blue-200 hover:text-white hover:bg-white/10 transition cursor-pointer"
+            aria-label="Tutup Ringkasan">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rendered Summary Body -->
+      <div id="summaryBody" class="p-6 sm:p-8 space-y-6 text-slate-800"></div>
+
+      <!-- Modal Bottom Close -->
+      <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-end no-print">
+        <button type="button" onclick="closeSummaryModal()"
+          class="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+          Kembali Edit Form
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: KONFIRMASI RESET FORM (TWO-STEP) -->
+  <!-- ===================================================================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-900">Reset Seluruh Form?</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Semua jawaban yang sudah diisi akan dihapus dan dikembalikan ke pengaturan awal dokumen. Tindakan ini tidak dapat dibatalkan.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetModal()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+          Batal
+        </button>
+        <button type="button" onclick="confirmResetForm()"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition cursor-pointer">
+          Ya, Kosongkan Form
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFICATION -->
+  <!-- ===================================================================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 no-print">
+    <div class="bg-navy text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-white/10">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toastMessage">Berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & CONFIGURATION
+    // =========================================================================
+    const STORAGE_KEY = 'grace_irene_screening_birthday_v1';
+    const GAS_URL_STORAGE_KEY = 'screening_eo_gas_url_v1';
+    const DEFAULT_GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbwMeSp3zZEyQNjFA7tNGrmMT9zLBvLU_Aka-HG_m4QNCtkLTW4mbNJrsabPh9YTcjY2IQ/exec';
+    let currentTab = 1;
+    let showAllSections = false;
+    let isSyncingCloud = false;
+      fnb: [],
+      nonfnb: [],
+      gi: []
+    };
+
+    const DEFAULT_EVENT_VALUES = {
+      event_venue: 'Ballroom She La Vie',
+      event_date: '10 Jan 2027',
+      event_time: '11.00',
+      event_coordinator: 'She La Vie COORDINATOR'
+    };
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadFromStorage();
+      ensureDefaultCrewRows();
+      renderAllCrewLists();
+      updateConditionalAlerts();
+      updateProgress();
+      updateCloudStatusUI();
+      attachAutoSaveListeners();
+      lucide.createIcons();
+    });
+
+    function attachAutoSaveListeners() {
+      const inputs = document.querySelectorAll('[data-field]');
+      inputs.forEach(el => {
+        el.addEventListener('input', handleFormChange);
+        el.addEventListener('change', handleFormChange);
+      });
+    }
+
+    function handleFormChange() {
+      saveToStorage();
+      updateProgress();
+    }
+
+    // =========================================================================
+    // EXPORT & IMPORT JSON
+    // =========================================================================
+    function exportJSON() {
+      const data = getFormData();
+      const clientSlug = (data.event_client_name || 'birthday').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `screening_eo_${clientSlug}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('File JSON berhasil diunduh!');
+    }
+
+    function triggerImportJSON() {
+      const input = document.getElementById('importJsonInput');
+      input.value = '';
+      input.click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (typeof parsed !== 'object' || parsed === null) {
+            throw new Error('Format JSON tidak valid.');
+          }
+
+          Object.keys(parsed).forEach(key => {
+            if (key === 'crew') return;
+            const matching = document.querySelectorAll(`[data-field="${key}"]`);
+            matching.forEach(el => {
+              if (el.type === 'radio') {
+                el.checked = (el.value === parsed[key]);
+              } else {
+                el.value = parsed[key] || '';
+              }
+            });
+          });
+
+          if (parsed.crew) {
+            crewState = {
+              fnb: Array.isArray(parsed.crew.fnb) ? parsed.crew.fnb : [],
+              nonfnb: Array.isArray(parsed.crew.nonfnb) ? parsed.crew.nonfnb : [],
+              gi: Array.isArray(parsed.crew.gi) ? parsed.crew.gi : []
+            };
+          }
+
+          ensureDefaultCrewRows();
+          renderAllCrewLists();
+          updateConditionalAlerts();
+          saveToStorage();
+          updateProgress();
+          lucide.createIcons();
+          showToast('Data cadangan JSON berhasil dimuat ke form!');
+        } catch (err) {
+          showToast('Gagal memuat file JSON: format tidak sesuai.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // GOOGLE APPS SCRIPT CLOUD SYNC (SHEETS & DOCS)
+    // =========================================================================
+    function getGasUrl() {
+      const savedUrl = localStorage.getItem(GAS_URL_STORAGE_KEY);
+      if (savedUrl !== null && savedUrl.trim() !== '') {
+        return savedUrl.trim();
+      }
+      return DEFAULT_GAS_WEBAPP_URL;
+    }
+
+    function updateCloudStatusUI() {
+      const url = getGasUrl();
+      const badge = document.getElementById('cloudStatusBadge');
+      if (!badge) return;
+
+      if (url) {
+        badge.className = 'inline-flex items-center gap-1 text-emerald-700 hover:text-navy font-semibold cursor-pointer';
+        badge.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5"></i><span>Cloud siap</span>`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1 text-amber-600 hover:text-navy font-medium cursor-pointer';
+        badge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5"></i><span>Atur URL Cloud</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function openCloudSettingsModal() {
+      document.getElementById('gasUrlInput').value = getGasUrl();
+      document.getElementById('cloudSettingsModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCloudSettingsModal() {
+      document.getElementById('cloudSettingsModal').classList.add('hidden');
+    }
+
+    function saveGasUrl() {
+      const inputVal = document.getElementById('gasUrlInput').value.trim();
+      if (!inputVal) {
+        showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.');
+        return;
+      }
+      if (!inputVal.startsWith('https://script.google.com/')) {
+        showToast('URL harus diawali dengan https://script.google.com/');
+        return;
+      }
+      localStorage.setItem(GAS_URL_STORAGE_KEY, inputVal);
+      updateCloudStatusUI();
+      closeCloudSettingsModal();
+      showToast('URL Google Apps Script berhasil disimpan!');
+    }
+
+    function clearGasUrl() {
+      localStorage.removeItem(GAS_URL_STORAGE_KEY);
+      document.getElementById('gasUrlInput').value = DEFAULT_GAS_WEBAPP_URL;
+      updateCloudStatusUI();
+      closeCloudSettingsModal();
+      showToast('Dikembalikan ke URL Web App default.');
+    }
+
+    function updateCloudStatusUI() {
+      const url = getGasUrl();
+      const badge = document.getElementById('cloudStatusBadge');
+      if (!badge) return;
+
+      if (url) {
+        badge.className = 'inline-flex items-center gap-1 text-emerald-700 hover:text-navy font-semibold cursor-pointer';
+        badge.innerHTML = `<i data-lucide="cloud-check" class="w-3.5 h-3.5"></i><span>Cloud siap</span>`;
+      } else {
+        badge.className = 'inline-flex items-center gap-1 text-amber-600 hover:text-navy font-medium cursor-pointer';
+        badge.innerHTML = `<i data-lucide="cloud-off" class="w-3.5 h-3.5"></i><span>Atur URL Cloud</span>`;
+      }
+      lucide.createIcons();
+    }
+
+    function openCloudSettingsModal() {
+      document.getElementById('gasUrlInput').value = getGasUrl();
+      document.getElementById('cloudSettingsModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCloudSettingsModal() {
+      document.getElementById('cloudSettingsModal').classList.add('hidden');
+    }
+
+    function saveGasUrl() {
+      const inputVal = document.getElementById('gasUrlInput').value.trim();
+      if (!inputVal) {
+        showToast('Masukkan URL Web App Google Apps Script terlebih dahulu.');
+        return;
+      }
+      if (!inputVal.startsWith('https://script.google.com/')) {
+        showToast('URL harus diawali dengan https://script.google.com/');
+        return;
+      }
+      localStorage.setItem(GAS_URL_STORAGE_KEY, inputVal);
+      updateCloudStatusUI();
+      closeCloudSettingsModal();
+      showToast('URL Google Apps Script berhasil disimpan!');
+    }
+
+    function clearGasUrl() {
+      localStorage.removeItem(GAS_URL_STORAGE_KEY);
+      document.getElementById('gasUrlInput').value = '';
+      updateCloudStatusUI();
+      closeCloudSettingsModal();
+      showToast('Koneksi Cloud diputuskan.');
+    }
+
+    function closeCloudResultModal() {
+      document.getElementById('cloudResultModal').classList.add('hidden');
+    }
+
+    async function syncToGoogleCloud() {
+      if (isSyncingCloud) return;
+
+      const gasUrl = getGasUrl();
+      if (!gasUrl) {
+        openCloudSettingsModal();
+        showToast('Silakan tempel URL Web App Google Apps Script Anda terlebih dahulu.');
+        return;
+      }
+
+      const data = getFormData();
+      if (!data.event_client_name) {
+        showToast('Mohon isi "Nama Klien / Yang Berulang Tahun" terlebih dahulu.');
+        const clientInput = document.querySelector('[data-field="event_client_name"]');
+        if (clientInput) clientInput.focus();
+        return;
+      }
+
+      isSyncingCloud = true;
+      const modal = document.getElementById('cloudResultModal');
+      const body = document.getElementById('cloudResultBody');
+
+      // Tampilkan modal loading
+      body.innerHTML = `
+        <div class="text-center py-6 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-navy-50 text-navy flex items-center justify-center mx-auto animate-pulse">
+            <i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>
+          </div>
+          <h3 class="font-display font-bold text-base text-navy">Menyimpan ke Google Sheets & Google Drive...</h3>
+          <p class="text-xs text-slate-500 max-w-xs mx-auto">
+            Sedang mencatat baris rekap ke Google Sheets dan membuat dokumen resmi Google Docs untuk <strong>${escapeHtml(data.event_client_name)}</strong>.
+          </p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      lucide.createIcons();
+
+      try {
+        const response = await fetch(gasUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (result.status === 'success') {
+          body.innerHTML = `
+            <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-display font-bold text-base text-slate-900">Berhasil Tersimpan di Cloud!</h3>
+                  <p class="text-xs text-slate-600 mt-1">${escapeHtml(result.message || 'Data masuk ke Google Sheets & Google Docs.')}</p>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                ${result.docUrl ? `
+                  <a href="${escapeHtml(result.docUrl)}" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center justify-between p-3.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-900 transition">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <i data-lucide="file-text" class="w-5 h-5 text-blue-600 shrink-0"></i>
+                      <div class="truncate">
+                        <div class="text-xs font-bold">Buka Dokumen Google Docs</div>
+                        <div class="text-[11px] text-blue-700 truncate">${escapeHtml(result.docName || 'SCREENING EO — BIRTHDAY')}</div>
+                      </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-blue-600 shrink-0 ml-2"></i>
+                  </a>
+                ` : ''}
+
+                ${result.sheetUrl ? `
+                  <a href="${escapeHtml(result.sheetUrl)}" target="_blank" rel="noopener noreferrer"
+                    class="flex items-center justify-between p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 transition">
+                    <div class="flex items-center gap-2.5">
+                      <i data-lucide="table" class="w-5 h-5 text-emerald-600 shrink-0"></i>
+                      <div>
+                        <div class="text-xs font-bold">Buka Rekap Google Sheets</div>
+                        <div class="text-[11px] text-emerald-700">Lihat baris data tersimpan</div>
+                      </div>
+                    </div>
+                    <i data-lucide="external-link" class="w-4 h-4 text-emerald-600 shrink-0 ml-2"></i>
+                  </a>
+                ` : ''}
+              </div>
+
+              <div class="flex justify-end pt-2 border-t border-slate-100">
+                <button type="button" onclick="closeCloudResultModal()"
+                  class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-navy hover:bg-navy-600 transition cursor-pointer">
+                  Selesai
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          throw new Error(result.message || 'Gagal memproses respons dari Apps Script.');
+        }
+      } catch (err) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">Gagal Mengirim ke Cloud</h3>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(err.message)}</p>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
+              <div class="font-semibold text-slate-800">Checklist Troubleshooting:</div>
+              <ul class="list-disc list-inside space-y-0.5">
+                <li>Pastikan deployment Apps Script diatur ke akses <strong>"Siapa saja" (Anyone)</strong>.</li>
+                <li>Pastikan URL berakhir dengan <code>/exec</code> (bukan <code>/dev</code>).</li>
+                <li>Data Anda tetap aman tersimpan di browser lokal.</li>
+              </ul>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button type="button" onclick="closeCloudResultModal(); openCloudSettingsModal();"
+                class="px-3.5 py-2 rounded-xl text-xs font-semibold text-navy bg-navy-50 hover:bg-navy-100 transition cursor-pointer">
+                Periksa URL
+              </button>
+              <button type="button" onclick="closeCloudResultModal()"
+                class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 transition cursor-pointer">
+                Tutup
+              </button>
+            </div>
+          </div>
+        `;
+      } finally {
+        isSyncingCloud = false;
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastMessage');
+      text.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
+```
